@@ -1,0 +1,22 @@
+---
+// Printable resume. Source of public/Anjali-Rana-Resume.pdf, see README.
+import Base from '../layouts/Base.astro';
+import { person, skills, jobs, projects, moreProjects, education } from '../data';
+---
+<Base title="Resume | Anjali Rana" noindex>
+  <main class="cv">
+    <h1>Anjali Rana</h1>
+    <p><b>{person.role}</b></p>
+    <p>{person.place} | <a href={`mailto:${person.email}`}>{person.email}</a> | <a href={person.linkedin}>LinkedIn</a></p>
+    <h2>Summary</h2>
+    <p>Backend-focused full stack developer with 5+ years of professional experience building REST APIs, microservices and admin platforms in Node.js, including cross-chain wallets and payment flows. Uses Claude, Cursor and Codex to build, debug and optimize faster.</p>
+    <h2>Skills</h2>
+    {skills.map((s) => <p><b>{s.group}{s.note && ` (${s.note.toLowerCase()})`}:</b> {s.items.join(', ')}</p>)}
+    <h2>Experience</h2>
+    {jobs.map((j) => <section><h3>{j.role}, {j.company} <span>{j.dates}</span></h3><p>{j.place}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></section>)}
+    <h2>Projects</h2>
+    <ul>{projects.map((p) => <li><b>{p.name}:</b> {p.text} <a href={p.href}>{p.link}</a></li>)}{moreProjects.map((p) => <li><b>{p.name}:</b> {p.text}</li>)}</ul>
+    <h2>Education and certification</h2>
+    <ul>{education.map((e) => <li><b>{e.title}</b>, {e.place}</li>)}</ul>
+  </main>
+</Base>

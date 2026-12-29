@@ -1,0 +1,5 @@
+---
+const files = import.meta.glob<string>('../icons/ui/*.svg', { eager: true, query: '?raw', import: 'default' });
+const { name } = Astro.props;
+---
+<span class={`icon i-${name}`} aria-hidden="true" set:html={files[`../icons/ui/${name}.svg`].replace(/<!--.*?-->/s, '')} />

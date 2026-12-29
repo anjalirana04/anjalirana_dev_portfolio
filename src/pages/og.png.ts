@@ -7,16 +7,19 @@ import { Resvg } from '@resvg/resvg-js';
 const el = (style: object, children?: unknown) => ({ type: 'div', key: null, props: { style: { display: 'flex', ...style }, children } });
 
 export const GET: APIRoute = async () => {
-  const data = await readFile('node_modules/@fontsource/anek-latin/files/anek-latin-latin-700-normal.woff');
-  const dot = (background: string) => el({ width: 84, height: 84, borderRadius: 42, background });
-  const line = () => el({ width: 164, height: 14, background: '#ffd3e0' });
+  const data = await readFile('node_modules/@fontsource/geist/files/geist-latin-600-normal.woff');
   const svg = await satori(
-    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#1f3bff', color: '#fff', fontFamily: 'Anek' }, [
-      el({ fontSize: 40 }, 'Anjali Rana'),
-      el({ fontSize: 104, lineHeight: 1, maxWidth: 980 }, 'I build the backends that move money.'),
-      el({ alignItems: 'center' }, [dot('#fff'), line(), dot('#fff'), line(), dot('#ff4b2b'), line(), dot('#fff'), line(), dot('#0c1033')]),
+    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#f3f6fb', color: '#131b2e', fontFamily: 'Geist', borderBottom: '20px solid #1f55d0' }, [
+      el({ flexDirection: 'column' }, [
+        el({ fontSize: 40 }, 'Hey, I am'),
+        el({ fontSize: 124, letterSpacing: -5, lineHeight: 1.1, color: '#1f55d0' }, 'Anjali Rana'),
+      ]),
+      el({ flexDirection: 'column', fontSize: 50, lineHeight: 1.25, letterSpacing: -1 }, [
+        el({}, 'I build Node.js backends and wallets,'),
+        el({ color: '#0b7d84' }, 'and I ship them faster with AI.'),
+      ]),
     ]) as never,
-    { width: 1200, height: 630, fonts: [{ name: 'Anek', data, weight: 700 }] },
+    { width: 1200, height: 630, fonts: [{ name: 'Geist', data, weight: 600 }] },
   );
   return new Response(new Uint8Array(new Resvg(svg).render().asPng()), { headers: { 'Content-Type': 'image/png' } });
 };

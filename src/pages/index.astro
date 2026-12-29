@@ -1,112 +1,141 @@
 ---
 import Base from '../layouts/Base.astro';
-import Transfer from '../components/Transfer.astro';
-import { person, projects, moreProjects, ai, aiTools, needs, stack, jobs, education } from '../data';
-const mail = `mailto:${person.email}`;
+import Icon from '../components/Icon.astro';
+import Tech from '../components/Tech.astro';
+import Palettes from '../components/Palettes.astro';
+import Phone from '../components/Phone.astro';
+import { person, builds, facts, services, ai, aiTools, skills, jobs, projects, moreProjects, education } from '../data';
+const mail = `mailto:${person.email}?subject=${encodeURIComponent('Project for Anjali')}`;
+const resume = '/Anjali-Rana-Resume.pdf';
+const nav = [['Projects', 'projects'], ['Services', 'services'], ['AI', 'ai'], ['Skills', 'skills'], ['Experience', 'experience']];
 ---
-<Base title="Anjali Rana | Node.js backend and full stack developer">
+<Base title="Anjali Rana | Node.js backend developer who ships faster with AI">
+  <Palettes />
   <a class="skip" href="#main">Skip to content</a>
-  <header class="hero band">
-    <nav aria-label="Main">
-      <a class="brand" href="/">Anjali Rana</a>
-      <div><a href="#work">Work</a><a href="#ai">AI</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a class="pill" href="#contact">Contact</a></div>
-    </nav>
-    <div class="pitch">
-      <h1>I build the backends that move money.</h1>
-      <div>
-        <p>Wallets, payments and high-volume APIs in Node.js, for 5+ years. I use Claude, Cursor and Codex to build, debug and optimize, so you get there faster.</p>
-        <p class="actions"><a class="button" href={mail}>Email me</a><a class="button quiet" href="#work">See my work</a></p>
-      </div>
-    </div>
-    <Transfer />
-  </header>
+  <header class="nav"><nav class="wrap" aria-label="Main">
+    <a class="brand" href="#home">Anjali Rana</a>
+    <ul>{nav.map(([t, id]) => <li><a href={`#${id}`}>{t}</a></li>)}</ul>
+    <button class="round" id="theme" type="button" aria-label="Switch between light and dark"><Icon name="moon" /><Icon name="sun" /></button>
+    <a class="btn" href="#contact">Hire me</a>
+  </nav></header>
 
   <main id="main">
-    <section class="band" id="work">
-      <h2>Wallets, DeFi and the systems behind them</h2>
-      <div class="projects">
-        {projects.map((p) => (
-          <a class={`project ${p.art}`} href={p.href} target="_blank" rel="noopener">
-            <svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-              {p.art === 'chat' && <g><path d="M60 40h150a26 26 0 0 1 26 26v44a26 26 0 0 1-26 26H112l-34 30v-30H60a26 26 0 0 1-26-26V66a26 26 0 0 1 26-26z" fill="#fff" /><circle cx="216" cy="122" r="50" fill="#0c1033" /><circle cx="210" cy="116" r="50" fill="#ff4b2b" /><circle cx="210" cy="116" r="34" fill="none" stroke="#ffd3e0" stroke-width="6" /><path d="M66 76h84M66 100h56" stroke="#1f3bff" stroke-width="10" stroke-linecap="round" /></g>}
-              {p.art === 'swap' && <g fill="none" stroke-width="22" stroke-linecap="round"><path d="M108 84a56 56 0 0 1 98-20" stroke="#1f3bff" /><path d="M214 100a56 56 0 0 1-66 54" stroke="#ff4b2b" /><path d="M122 142a56 56 0 0 1-16-30" stroke="#fff" /><circle cx="160" cy="100" r="17" fill="#0c1033" stroke="none" /></g>}
-              {p.art === 'key' && <g><circle cx="112" cy="100" r="50" fill="#1f3bff" /><circle cx="112" cy="100" r="21" fill="#0c1033" /><path d="M160 88h112v24h-14v26h-24v-26h-16v18h-22v-18h-36z" fill="#ffd3e0" /></g>}
-            </svg>
-            <div>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-              <ul>{p.tags.map((t) => <li>{t}</li>)}</ul>
-              <span class="go">{p.link}</span>
-            </div>
-          </a>
-        ))}
-      </div>
-      <ul class="more">
-        {moreProjects.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p><span>{p.kind}</span></li>)}
-      </ul>
-    </section>
-
-    <section class="band ai" id="ai">
-      <h2>AI makes me faster. Five years of backend work tells me what good looks like.</h2>
-      <p class="tools">{aiTools.map((t) => <span>{t}</span>)}</p>
-      <dl>{ai.map((a) => <div><dt>{a.verb}</dt><dd>{a.text}</dd></div>)}</dl>
-    </section>
-
-    <section class="band" id="stack">
-      <h2>What are you building?</h2>
-      <fieldset class="needs">
-        <legend>Pick one to see the tools and experience that fit.</legend>
-        {needs.map((n) => <label for={`n-${n.id}`}><input type="radio" name="need" id={`n-${n.id}`} value={n.id} /><span>{n.label}</span></label>)}
-        <label for="n-all"><input type="radio" name="need" id="n-all" value="" checked /><span>Show everything</span></label>
-      </fieldset>
-      <p class="proof" id="proof" role="status" data-default="Full stack, with the weight on the back. Strongest in Node.js, TypeScript and NestJS.">Full stack, with the weight on the back. Strongest in Node.js, TypeScript and NestJS.</p>
-      <div class="stack">
-        {stack.map((g) => <div><h3>{g.group}</h3><ul>{g.items.map(([name, fit]) => <li data-fit={fit}>{name}</li>)}</ul></div>)}
+    <section id="home" class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <h1><span>Hey, I am</span> <b>Anjali Rana</b></h1>
+          <p class="role">I build <em id="typed">{builds[0]}</em><span class="sr">, {builds.slice(1).join(', ')}</span></p>
+          <p class="lead">I am a backend-focused full stack developer in {person.place}. I turn product ideas into fast, secure Node.js services, and I use AI to build, debug and optimize them faster.</p>
+          <p class="cta"><a class="btn" href={mail}><Icon name="send" />Email me your project</a><a class="btn ghost" href={resume} download><Icon name="download" />Download resume</a></p>
+        </div>
+        <div class="stage"><Phone art="chat" /><Phone art="wallet" /></div>
+        <div class="proof">
+          <dl>{facts.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
+          <div><p>AI tools I use</p><ul>{aiTools.map((t) => <li><Tech name={t} size={24} lazy={false} />{t}</li>)}</ul></div>
+        </div>
       </div>
     </section>
 
-    <section class="band experience" id="experience">
-      <h2>Where I have worked</h2>
-      {jobs.map((j) => (
-        <article>
-          <div><h3>{j.company}</h3><p>{j.role}</p><p class="dates">{j.dates}</p></div>
-          <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
-        </article>
-      ))}
-      <dl class="edu">{education.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-    </section>
+    <section id="projects"><div class="wrap">
+      <header class="head"><h2>Projects</h2><p>Three crypto wallets, plus backend and web work.</p></header>
+      <ul class="bento">{projects.map((p) => <li>
+        <div class="text"><ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul><h3>{p.name}</h3><p>{p.text}</p>
+        <a class="more" href={p.href} target="_blank" rel="noopener">{p.link}<Icon name="arrow-up-right" /></a></div>
+        <div class="show"><Phone art={p.art} /></div>
+      </li>)}</ul>
+      <ul class="also">{moreProjects.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p></li>)}</ul>
+      <p class="note">The phone screens are illustrations, not app screenshots.</p>
+    </div></section>
+
+    <section id="services" class="white"><div class="wrap split">
+      <header class="head"><h2>What I can build for you</h2><p>Pick the one closest to your project and tell me about it.</p><a class="btn" href={mail}><Icon name="send" />Email me your project</a></header>
+      <ul class="services">{services.map((s) => <li>
+        <h3>{s.title}</h3><p>{s.text}</p>
+        <ul class="chips">{s.tech.map((t) => <li><Tech name={t} size={22} />{t}</li>)}</ul>
+        <p class="done"><Icon name="check" />{s.proof}</p>
+      </li>)}</ul>
+    </div></section>
+
+    <section id="ai" class="band"><div class="wrap">
+      <div>
+        <header class="head"><h2>AI makes me fast. Experience keeps it right.</h2><p>The tools save time. Five years of backend work tells me what to keep, fix or throw away.</p></header>
+        <dl class="ways">{ai.map((a) => <div><dt>{a.title}</dt><dd>{a.text}</dd></div>)}</dl>
+      </div>
+      <figure class="chat-demo">
+        <figcaption>How I work with it, an example</figcaption>
+        <p class="ask"><b>I ask</b>Loading a user's transfers got slow. Here is the query and its plan.</p>
+        <div class="reply"><b><Tech name="Claude" size={20} />AI suggests</b><p>The query reads the whole table. Add an index that matches the filter and the sort order.</p><pre><code>CREATE INDEX transfers_user_idx{'\n'}  ON transfers (user_id, created_at DESC);</code></pre></div>
+        <div class="mine"><b>I decide</b><ul><li><Icon name="check" />Compare the query plan before and after</li><li><Icon name="check" />Check the cost on writes</li><li><Icon name="check" />Add a test, then ship</li></ul></div>
+      </figure>
+    </div></section>
+
+    <section id="skills"><div class="wrap">
+      <header class="head"><h2>Skills</h2><p>Everything I work with, grouped by where it fits.</p></header>
+      <dl class="skills">{skills.map((g) => <div><dt>{g.group}{g.note && <small>{g.note}</small>}</dt><dd><ul class="chips big">{g.items.map((i) => <li><Tech name={i} size={28} />{i}</li>)}</ul></dd></div>)}</dl>
+    </div></section>
+
+    <section id="experience" class="white"><div class="wrap">
+      <header class="head"><h2>Experience</h2><p>Five years of Node.js, from admin panels to blockchain.</p></header>
+      <ol class="jobs">{jobs.map((j) => <li>
+        <div><p class="dates">{j.dates}</p><h3>{j.company}</h3><p>{j.role}</p><p>{j.place}</p></div>
+        <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+      </li>)}
+      <li id="education"><div><h3>Education and certification</h3></div><dl>{education.map((e) => <div><dt>{e.title}</dt><dd>{e.place}</dd></div>)}</dl></li></ol>
+    </div></section>
+
+    <section id="contact"><div class="wrap">
+      <div class="hire">
+        <h2>Have a backend to build or fix?</h2><p>Tell me what you are building and where you are stuck. A few lines are enough to start.</p>
+        <a class="btn light" href={mail}><Icon name="send" />Email me your project</a>
+        <p class="acts"><button type="button" id="copy" data-email={person.email}><Icon name="copy" /><span aria-live="polite">Copy email address</span></button><a href={person.linkedin}><Icon name="linkedin" />LinkedIn</a><a href={resume} download><Icon name="download" />Resume</a></p>
+      </div>
+    </div></section>
   </main>
 
-  <footer class="band contact" id="contact">
-    <h2>Have a backend that needs building?</h2>
-    <p>Tell me what it has to do and what worries you about it.</p>
-    <p class="actions">
-      <a class="button" href={mail}>{person.email}</a>
-      <button class="button quiet" type="button" id="copy" data-email={person.email}>Copy email</button>
-      <a class="button quiet" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-    </p>
-    <p class="end"><span>{person.name}, {person.role.toLowerCase()}</span><span>{person.place}</span></p>
-  </footer>
+  <footer class="wrap"><p>{person.name}, {person.role.toLowerCase()} in {person.place}</p><a href={mail}>{person.email}</a></footer>
+  <div class="bar" inert><a class="btn" href={mail}><Icon name="send" />Email me</a><a class="btn ghost" href={resume} download><Icon name="download" />Resume</a></div>
 </Base>
 
 <script>
-  import { needs } from '../data';
-  const proof = document.getElementById('proof')!;
-  const items = document.querySelectorAll<HTMLElement>('[data-fit]');
-  document.querySelector('.needs')!.addEventListener('change', (e) => {
-    const id = (e.target as HTMLInputElement).value;
-    proof.textContent = needs.find((n) => n.id === id)?.proof ?? proof.dataset.default!;
-    items.forEach((el) => el.classList.toggle('dim', !!id && !el.dataset.fit!.split(' ').includes(id)));
+  import { builds } from '../data';
+  document.querySelector('#theme')!.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
   });
 
-  const copy = document.getElementById('copy') as HTMLButtonElement;
+  const copy = document.querySelector<HTMLButtonElement>('#copy')!;
   copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.email!);
-      copy.textContent = 'Copied';
-    } catch {
-      copy.textContent = 'Copy failed';
-    }
-    setTimeout(() => (copy.textContent = 'Copy email'), 2000);
+    const label = copy.querySelector('span[aria-live]')!;
+    try { await navigator.clipboard.writeText(copy.dataset.email!); label.textContent = 'Copied'; }
+    catch { label.textContent = copy.dataset.email!; }
   });
+
+  // The mobile action bar appears once the hero buttons are out of view, and leaves at the contact section.
+  const bar = document.querySelector('.bar')!, near = new Set<Element>();
+  const cta = new IntersectionObserver((entries) => {
+    entries.forEach((e) => near[e.isIntersecting ? 'add' : 'delete'](e.target));
+    bar.toggleAttribute('inert', near.size > 0);
+  });
+  document.querySelectorAll('.cta, .hire').forEach((e) => cta.observe(e));
+
+  const typed = document.querySelector('#typed')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let word = 0, at = builds[0].length, step = -1;
+    const tick = () => {
+      at += step;
+      if (at === 0) { word = (word + 1) % builds.length; step = 1; }
+      typed.textContent = builds[word].slice(0, at) || '\u200b';
+      const full = step === 1 && at === builds[word].length;
+      if (full) step = -1;
+      setTimeout(tick, full ? 2200 : step === 1 ? 70 : 35);
+    };
+    setTimeout(tick, 2500);
+  }
+
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav ul a')];
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('data-on', a.hash === `#${e.target.id}`));
+  }), { rootMargin: '-45% 0px -50%' });
+  document.querySelectorAll('main > section').forEach((s) => seen.observe(s));
 </script>
