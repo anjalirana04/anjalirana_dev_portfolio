@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Tech from '../components/Tech.astro';
+import Palettes from '../components/Palettes.astro';
 import Shot from '../components/Shot.astro';
 import { person, builds, facts, services, ai, aiTools, skills, jobs, projects, moreProjects, education } from '../data';
 const mail = `mailto:${person.email}?subject=${encodeURIComponent('Project for Anjali')}`;
@@ -15,6 +16,7 @@ const layers = [
 ];
 ---
 <Base title="Anjali Rana | Node.js backend developer who ships faster with AI">
+  <Palettes />
   <a class="skip" href="#main">Skip to content</a>
   <div class="top"><div class="wrap">
     <a href={mail}><Icon name="mail" />{person.email}</a>

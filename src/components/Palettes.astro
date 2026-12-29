@@ -1,0 +1,75 @@
+---
+// Colour palette switcher. To remove it: delete this file and its two lines in index.astro.
+// To keep one palette for good, copy its values into :root in global.css.
+// main: buttons and headings, second: highlights, page: background.
+const palettes = [
+  { id: 'ocean', name: 'Ocean', main: '#1f55d0', second: '#0b7d84', page: '#f3f6fb', best: true },
+  { id: 'emerald', name: 'Emerald', main: '#0b7350', second: '#1d5fa8', page: '#f1f8f4', best: true },
+  { id: 'coral', name: 'Indigo', main: '#3f3bb5', second: '#bd3a22', page: '#f6f5fc', best: true },
+  { id: 'plum', name: 'Plum', main: '#7a2e6e', second: '#bd2456', page: '#fbf5f9' },
+  { id: 'teal', name: 'Teal', main: '#0b666e', second: '#985000', page: '#f1f8f8' },
+  { id: 'clay', name: 'Terracotta', main: '#a83f25', second: '#2a6558', page: '#fbf6f1' },
+  { id: 'gold', name: 'Navy', main: '#1c3766', second: '#855800', page: '#f7f6f1' },
+  { id: 'lime', name: 'Graphite', main: '#2a2f38', second: '#446f08', page: '#f5f6f4' },
+  { id: 'berry', name: 'Raspberry', main: '#b01c51', second: '#27407f', page: '#fcf5f7' },
+  { id: 'forest', name: 'Forest', main: '#23523b', second: '#b04108', page: '#f7f7ef' },
+];
+const css = palettes.map((p) => `[data-palette='${p.id}']{--main:${p.main};--second-base:${p.second};--page:${p.page}}`).join('');
+const ids = palettes.map((p) => p.id);
+---
+<style is:global is:inline set:html={css}></style>
+<script is:inline define:vars={{ ids }}>
+  // Runs before the page is drawn. A ?palette=emerald link opens that palette directly.
+  let id = new URLSearchParams(location.search).get('palette');
+  try { if (!ids.includes(id)) id = localStorage.getItem('palette'); } catch {}
+  document.documentElement.dataset.palette = ids.includes(id) ? id : ids[0];
+</script>
+<aside class="palettes" aria-label="Color palettes">
+  <button type="button" aria-expanded="false" aria-controls="palette-list"><i></i>Colors</button>
+  <fieldset id="palette-list">
+    <legend>Colors</legend>
+    {palettes.map((p, i) => <>
+      {i === 0 && <p>Best 3</p>}{i === 3 && <p>More</p>}
+      <label><input type="radio" name="palette" value={p.id} /><i style={`background:linear-gradient(90deg,${p.main} 50%,${p.second} 50%)`}></i>{p.name}</label>
+    </>)}
+  </fieldset>
+</aside>
+<script>
+  const root = document.documentElement;
+  const box = document.querySelector('.palettes')!, button = box.querySelector('button')!;
+  const open = (on: boolean) => button.setAttribute('aria-expanded', String(on));
+  box.querySelectorAll('input').forEach((input) => {
+    input.checked = input.value === root.dataset.palette;
+    input.addEventListener('change', () => {
+      root.dataset.palette = input.value;
+      try { localStorage.setItem('palette', input.value); } catch {}
+    });
+  });
+  button.addEventListener('click', () => open(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+</script>
+<style>
+  .palettes { position: fixed; z-index: 6; left: 12px; bottom: 20px; font-size: 14px; font-weight: 500; }
+  i { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+  button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: inherit; font: inherit; box-shadow: var(--shadow); cursor: pointer; }
+  button i { background: linear-gradient(90deg, var(--main) 50%, var(--second-base) 50%); }
+  fieldset { min-width: 0; margin: 0; padding: 10px 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  p { padding: 4px 8px; color: var(--soft); font-size: 13px; }
+  label { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 6px; border-radius: 99px; line-height: 1.1; cursor: pointer; }
+  label:hover { background: var(--bg); }
+  label:has(:checked) { background: var(--wash); color: var(--accent); }
+  label:has(:focus-visible) { outline: 3px solid var(--accent); }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  @media (min-width: 1430px) {
+    .palettes { left: 8px; bottom: auto; top: 50%; translate: 0 -50%; width: 122px; }
+    button { display: none; }
+  }
+  @media (max-width: 1429px) {
+    fieldset { position: absolute; left: 0; bottom: 54px; width: 172px; max-height: calc(100vh - 170px); overflow: auto; }
+    button[aria-expanded='false'] + fieldset { display: none; }
+    label { min-height: 40px; }
+  }
+  @media (max-width: 780px) { .palettes { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+</style>
