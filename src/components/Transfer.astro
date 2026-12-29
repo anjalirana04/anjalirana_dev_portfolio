@@ -1,0 +1,96 @@
+---
+import { chains } from '../data';
+const stops = [
+  ['Wallet app', 'Signs the transfer'],
+  ['API', 'NestJS checks the token'],
+  ['Queue', 'Kafka holds the message'],
+  ['Worker', 'Node.js sends it once'],
+  ['Chain', 'Ethereum confirms it'],
+];
+---
+<div class="sim" id="sim">
+  <ol class="route">
+    {stops.map(([name, note], i) => (
+      <li class="stop" data-i={i}>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#fff" />
+          {i === 0 && <g><rect x="38" y="22" width="44" height="76" rx="9" fill="#0c1033" /><rect x="43" y="31" width="34" height="54" rx="3" fill="#ffd3e0" /><rect x="48" y="68" width="24" height="11" rx="5.5" fill="#ff4b2b" /><circle cx="60" cy="49" r="9" fill="#1f3bff" /></g>}
+          {i === 1 && <g><path d="M30 94V52a30 30 0 0 1 60 0v42z" fill="#0c1033" /><path d="M43 94V54a17 17 0 0 1 34 0v40z" fill="#ffd3e0" /><g class="bar"><rect x="26" y="66" width="68" height="10" rx="5" fill="#ff4b2b" /></g></g>}
+          {i === 2 && <g><rect x="24" y="74" width="72" height="18" rx="5" fill="#0c1033" /><rect x="24" y="52" width="72" height="18" rx="5" fill="#1f3bff" /><rect class="held" x="24" y="30" width="72" height="18" rx="5" fill="#ffd3e0" /><circle cx="35" cy="83" r="3.5" fill="#fff" /><circle cx="35" cy="61" r="3.5" fill="#fff" /><circle cx="35" cy="39" r="3.5" fill="#0c1033" /></g>}
+          {i === 3 && <g class="gear"><path d="M60 22 93 41v38L60 98 27 79V41z" fill="#0c1033" /><path d="M60 41 76 50.500v19L60 79 44 69.500v-19z" fill="#ffd3e0" /></g>}
+          {i === 4 && <g><path d="m60 20 30 17v0L60 54 30 37z" fill="#ffd3e0" /><path d="M30 37 60 54v36L30 73z" fill="#1f3bff" /><path d="M90 37 60 54v36l30-17z" fill="#0c1033" /><path class="tick" d="m43 58 12 12 23-25" fill="none" stroke="#ff4b2b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>}
+        </svg>
+        <div><strong>{name}</strong><span>{note}</span></div>
+      </li>
+    ))}
+    <li class="token" aria-hidden="true"></li>
+  </ol>
+
+  <form class="controls">
+    <label for="chain">Send to
+      <select id="chain">{chains.map((c) => <option>{c}</option>)}</select>
+    </label>
+    <label class="check" for="crash"><input type="checkbox" id="crash" /> Crash the worker halfway</label>
+    <button type="submit">Send transfer</button>
+    <p id="log" role="status">Try it: crash the worker and see whether the transfer survives.</p>
+  </form>
+  <p class="fine">A simulation of the pattern, not a client's system.</p>
+</div>
+
+<script>
+  const sim = document.getElementById('sim')!;
+  const form = sim.querySelector('form')!;
+  const chain = sim.querySelector<HTMLSelectElement>('#chain')!;
+  const crash = sim.querySelector<HTMLInputElement>('#crash')!;
+  const button = sim.querySelector('button')!;
+  const log = sim.querySelector('#log')!;
+  const token = sim.querySelector<HTMLElement>('.token')!;
+  const stops = [...sim.querySelectorAll<HTMLElement>('.stop')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  // Works for both the horizontal and the vertical layout, because it measures the stops.
+  const at = (i: number) => {
+    const s = stops[i].querySelector('svg')!.getBoundingClientRect();
+    const r = token.parentElement!.getBoundingClientRect();
+    return `translate(${s.left - r.left + s.width / 2}px, ${s.top - r.top + s.height / 2}px)`;
+  };
+  const mark = (i: number, state: string) => stops.forEach((s, n) => (s.dataset.state = n === i ? state : ''));
+  const done = (yes: boolean) => stops[4].classList.toggle('done', yes);
+  const go = async (from: number, to: number, text: string) => {
+    log.textContent = text;
+    if (!calm.matches) {
+      await token.animate([{ transform: at(from) }, { transform: at(to) }], { duration: 750, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' }).finished;
+    }
+    mark(to, 'on');
+    await wait(calm.matches ? 1100 : 650);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    const target = chain.value;
+    done(false);
+    if (token.parentElement!.getBoundingClientRect().top < 0) sim.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    const fails = crash.checked;
+    stops[4].querySelector('span')!.textContent = `${target} confirms it`;
+    token.classList.add('live');
+    mark(0, 'on');
+    await go(0, 1, 'The API checks who is asking before anything moves.');
+    await go(1, 2, 'The transfer is written to the queue, so it cannot get lost.');
+    await go(2, 3, 'A worker picks up the message.');
+    if (fails) {
+      mark(3, 'down');
+      log.textContent = 'The worker crashed before it finished.';
+      await wait(1500);
+      await go(3, 2, 'The queue still has the message, because nobody confirmed it.');
+      await go(2, 3, 'A second worker takes over and checks the transfer ID, so nothing is sent twice.');
+      await wait(900);
+    }
+    await go(3, 4, `The transfer goes out to ${target}.`);
+    done(true);
+    log.textContent = fails ? `Confirmed on ${target}. One crash, one transfer, nothing lost.` : `Confirmed on ${target}. Now try it with a crash.`;
+    button.disabled = false;
+  });
+</script>

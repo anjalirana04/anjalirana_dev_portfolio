@@ -1,0 +1,26 @@
+{
+  "name": "anjali-rana-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/anek-latin": "6.0.1",
+    "@fontsource/anek-latin": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "astro": "7.5.4",
+    "satori": "0.67.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

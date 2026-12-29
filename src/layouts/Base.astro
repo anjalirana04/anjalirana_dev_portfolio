@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/anek-latin/wdth.css';
+import font from '@fontsource-variable/anek-latin/files/anek-latin-latin-wdth-normal.woff2?url';
+import '../styles/global.css';
+import { person } from '../data';
+const { title, description = person.description, noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: person.name, jobTitle: person.role, description: person.description, url: Astro.site?.href,
+  email: `mailto:${person.email}`, sameAs: [person.linkedin],
+  address: { '@type': 'PostalAddress', addressLocality: 'Mohali', addressCountry: 'IN' },
+  knowsAbout: ['Node.js', 'NestJS', 'TypeScript', 'Microservices', 'Blockchain wallets', 'Payment integrations', 'AI-assisted development'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#1f3bff" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body><slot /></body>
+</html>

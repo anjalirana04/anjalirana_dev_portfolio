@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Transfer from '../components/Transfer.astro';
+import { person, projects, moreProjects, ai, aiTools, needs, stack, jobs, education } from '../data';
+const mail = `mailto:${person.email}`;
+---
+<Base title="Anjali Rana | Node.js backend and full stack developer">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero band">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Anjali Rana</a>
+      <div><a href="#work">Work</a><a href="#ai">AI</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a class="pill" href="#contact">Contact</a></div>
+    </nav>
+    <div class="pitch">
+      <h1>I build the backends that move money.</h1>
+      <div>
+        <p>Wallets, payments and high-volume APIs in Node.js, for 5+ years. I use Claude, Cursor and Codex to build, debug and optimize, so you get there faster.</p>
+        <p class="actions"><a class="button" href={mail}>Email me</a><a class="button quiet" href="#work">See my work</a></p>
+      </div>
+    </div>
+    <Transfer />
+  </header>
+
+  <main id="main">
+    <section class="band" id="work">
+      <h2>Wallets, DeFi and the systems behind them</h2>
+      <div class="projects">
+        {projects.map((p) => (
+          <a class={`project ${p.art}`} href={p.href} target="_blank" rel="noopener">
+            <svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              {p.art === 'chat' && <g><path d="M60 40h150a26 26 0 0 1 26 26v44a26 26 0 0 1-26 26H112l-34 30v-30H60a26 26 0 0 1-26-26V66a26 26 0 0 1 26-26z" fill="#fff" /><circle cx="216" cy="122" r="50" fill="#0c1033" /><circle cx="210" cy="116" r="50" fill="#ff4b2b" /><circle cx="210" cy="116" r="34" fill="none" stroke="#ffd3e0" stroke-width="6" /><path d="M66 76h84M66 100h56" stroke="#1f3bff" stroke-width="10" stroke-linecap="round" /></g>}
+              {p.art === 'swap' && <g fill="none" stroke-width="22" stroke-linecap="round"><path d="M108 84a56 56 0 0 1 98-20" stroke="#1f3bff" /><path d="M214 100a56 56 0 0 1-66 54" stroke="#ff4b2b" /><path d="M122 142a56 56 0 0 1-16-30" stroke="#fff" /><circle cx="160" cy="100" r="17" fill="#0c1033" stroke="none" /></g>}
+              {p.art === 'key' && <g><circle cx="112" cy="100" r="50" fill="#1f3bff" /><circle cx="112" cy="100" r="21" fill="#0c1033" /><path d="M160 88h112v24h-14v26h-24v-26h-16v18h-22v-18h-36z" fill="#ffd3e0" /></g>}
+            </svg>
+            <div>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <ul>{p.tags.map((t) => <li>{t}</li>)}</ul>
+              <span class="go">{p.link}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <ul class="more">
+        {moreProjects.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p><span>{p.kind}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="band ai" id="ai">
+      <h2>AI makes me faster. Five years of backend work tells me what good looks like.</h2>
+      <p class="tools">{aiTools.map((t) => <span>{t}</span>)}</p>
+      <dl>{ai.map((a) => <div><dt>{a.verb}</dt><dd>{a.text}</dd></div>)}</dl>
+    </section>
+
+    <section class="band" id="stack">
+      <h2>What are you building?</h2>
+      <fieldset class="needs">
+        <legend>Pick one to see the tools and experience that fit.</legend>
+        {needs.map((n) => <label for={`n-${n.id}`}><input type="radio" name="need" id={`n-${n.id}`} value={n.id} /><span>{n.label}</span></label>)}
+        <label for="n-all"><input type="radio" name="need" id="n-all" value="" checked /><span>Show everything</span></label>
+      </fieldset>
+      <p class="proof" id="proof" role="status" data-default="Full stack, with the weight on the back. Strongest in Node.js, TypeScript and NestJS.">Full stack, with the weight on the back. Strongest in Node.js, TypeScript and NestJS.</p>
+      <div class="stack">
+        {stack.map((g) => <div><h3>{g.group}</h3><ul>{g.items.map(([name, fit]) => <li data-fit={fit}>{name}</li>)}</ul></div>)}
+      </div>
+    </section>
+
+    <section class="band experience" id="experience">
+      <h2>Where I have worked</h2>
+      {jobs.map((j) => (
+        <article>
+          <div><h3>{j.company}</h3><p>{j.role}</p><p class="dates">{j.dates}</p></div>
+          <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+      <dl class="edu">{education.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    </section>
+  </main>
+
+  <footer class="band contact" id="contact">
+    <h2>Have a backend that needs building?</h2>
+    <p>Tell me what it has to do and what worries you about it.</p>
+    <p class="actions">
+      <a class="button" href={mail}>{person.email}</a>
+      <button class="button quiet" type="button" id="copy" data-email={person.email}>Copy email</button>
+      <a class="button quiet" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p class="end"><span>{person.name}, {person.role.toLowerCase()}</span><span>{person.place}</span></p>
+  </footer>
+</Base>
+
+<script>
+  import { needs } from '../data';
+  const proof = document.getElementById('proof')!;
+  const items = document.querySelectorAll<HTMLElement>('[data-fit]');
+  document.querySelector('.needs')!.addEventListener('change', (e) => {
+    const id = (e.target as HTMLInputElement).value;
+    proof.textContent = needs.find((n) => n.id === id)?.proof ?? proof.dataset.default!;
+    items.forEach((el) => el.classList.toggle('dim', !!id && !el.dataset.fit!.split(' ').includes(id)));
+  });
+
+  const copy = document.getElementById('copy') as HTMLButtonElement;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Copy failed';
+    }
+    setTimeout(() => (copy.textContent = 'Copy email'), 2000);
+  });
+</script>
