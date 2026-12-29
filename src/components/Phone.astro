@@ -1,0 +1,33 @@
+---
+// Illustrated phone screens for the wallet projects. Drawings of the product idea, not screenshots.
+// Every size is in em, so the parent's font-size scales the whole phone.
+import Tech from './Tech.astro';
+import Icon from './Icon.astro';
+const { art } = Astro.props;
+const tokens = [['Ethereum', 'ETH', '1.50'], ['Solana', 'SOL', '24.0'], ['Bitcoin', 'BTC', '0.08'], ['Polygon', 'POL', '310']];
+const actions = [['Buy', 'plus'], ['Send', 'send'], ['Receive', 'arrow-down-left'], ['Swap', 'arrow-left-right']];
+---
+<div class={`phone ${art}`} aria-hidden="true"><div class="screen">
+  <p class="status"><b>9:41</b><i></i></p>
+  {art === 'chat' && <>
+    <p class="title"><i class="face">M</i><span><b>Maya</b><small>Online</small></span></p>
+    <p class="msg">Dinner was great! What do I owe you?</p>
+    <p class="msg me">Your half is 0.01 ETH</p>
+    <p class="msg">Sending it now</p>
+    <div class="msg paid"><Tech name="Ethereum" size={36} /><span><b>0.01 ETH</b><small>Received in chat</small></span></div>
+    <p class="msg me">Got it, thank you!</p>
+    <p class="type">Message Maya<i></i></p>
+  </>}
+  {art === 'wallet' && <>
+    <p class="title"><b>My wallet</b></p>
+    <div class="balance"><small>Assets</small><b>4 tokens</b><small>Keys stay on this phone</small></div>
+    <ul class="acts4">{actions.map(([t, i]) => <li><Icon name={i} />{t}</li>)}</ul>
+    <ul class="tokens">{tokens.map(([n, s, a]) => <li><Tech name={n} size={36} /><span><b>{n}</b><small>{s}</small></span><b>{a}</b></li>)}</ul>
+  </>}
+  {art === 'approve' && <>
+    <p class="title"><b>Confirm transfer</b></p>
+    <div class="amount"><Tech name="Ethereum" size={48} /><b>0.25 ETH</b><small>to a saved contact</small></div>
+    <dl><div><dt>Network</dt><dd>Ethereum</dd></div><div><dt>Signed by</dt><dd>You only</dd></div><div><dt>Keys</dt><dd>On this phone</dd></div></dl>
+    <p class="ok"><Icon name="check" />Approve</p><p class="no">Cancel</p>
+  </>}
+</div></div>

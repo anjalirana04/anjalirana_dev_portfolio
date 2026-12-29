@@ -18,17 +18,17 @@ export const facts = [
 ];
 
 export const services = [
-  { icon: 'wallet', title: 'Crypto wallet backends', text: 'Cross-chain transactions, dApp integrations and real-time notifications.', proof: 'Done at Antier Solutions for Android and iOS apps', tech: ['Ethereum', 'Solana', 'Bitcoin', 'Polygon'] },
-  { icon: 'credit-card', title: 'Payments and integrations', text: 'Payment gateways, email, SMS and two-factor login, connected to your product.', proof: 'Hands-on with three payment gateways', tech: ['Stripe', 'PayPal', 'Razorpay', 'Twilio'] },
-  { icon: 'boxes', title: 'Microservices that scale', text: 'Services, queues and caches built to handle a high volume of transactions.', proof: 'Done at Antier Solutions for blockchain traffic', tech: ['Node.js', 'Apache Kafka', 'RabbitMQ', 'Redis'] },
-  { icon: 'layout-dashboard', title: 'APIs and admin panels', text: 'Secure REST APIs for users, content and workflows, and the dashboards on top.', proof: 'Done at Tricky Websolutions for web apps', tech: ['NestJS', 'PostgreSQL', 'MongoDB', 'React.js'] },
+  { title: 'Crypto wallet backends', text: 'Cross-chain transactions, dApp integrations and real-time notifications.', proof: 'Done at Antier Solutions, for Android and iOS apps', tech: ['Ethereum', 'Solana', 'Bitcoin', 'Polygon'] },
+  { title: 'Payments and integrations', text: 'Payment gateways, email, SMS and two-factor login, connected to your product.', proof: 'Hands-on with three payment gateways', tech: ['Stripe', 'PayPal', 'Razorpay', 'Twilio'] },
+  { title: 'Microservices that scale', text: 'Services, queues and caches built to handle a high volume of transactions.', proof: 'Done at Antier Solutions, for blockchain traffic', tech: ['Node.js', 'Apache Kafka', 'RabbitMQ', 'Redis'] },
+  { title: 'APIs and admin panels', text: 'Secure REST APIs for users, content and workflows, and the dashboards on top.', proof: 'Done at Tricky Websolutions, for web apps', tech: ['NestJS', 'PostgreSQL', 'MongoDB', 'React.js'] },
 ];
 
 export const aiTools = ['Claude', 'Cursor', 'OpenAI Codex', 'ChatGPT'];
 export const ai = [
-  { icon: 'hammer', title: 'Build', text: 'I use AI to get from an idea to working code sooner. My own React.js projects are built this way.' },
-  { icon: 'bug', title: 'Debug', text: 'I use AI coding tools to trace errors faster. I used them on the job at Antier Solutions.' },
-  { icon: 'gauge', title: 'Optimize', text: 'I pair AI with hands-on experience in query tuning and caching to make slow services faster.' },
+  { title: 'Build', text: 'AI takes me from an idea to working code sooner. My own React.js projects are built this way.' },
+  { title: 'Debug', text: 'AI coding tools help me trace errors faster. I used them on the job at Antier Solutions.' },
+  { title: 'Optimize', text: 'I pair AI with hands-on experience in query tuning and caching to speed up slow services.' },
 ];
 
 export const skills = [
@@ -54,9 +54,9 @@ export const jobs = [
 ];
 
 export const projects = [
-  { name: 'TOMI', art: 'chat', tags: ['Cross-chain', 'Mobile wallet', 'Web3'], points: ['Cross-chain mobile wallet, now part of the TOMI Web3 SuperApp.', 'People chat and send crypto in the same conversation.'], href: 'https://tomi.com/', link: 'Visit tomi.com' },
-  { name: 'Triskel Wallet', art: 'swap', tags: ['Self-custody', 'Token swaps', 'iPhone'], points: ['Self-custody wallet, where users hold their own keys.', 'Store, buy, send and swap tokens in one app.'], href: 'https://apps.apple.com/app/id6449494626', link: 'View on the App Store' },
-  { name: 'Valereum V-Wallet', art: 'approve', tags: ['Non-custodial', 'Digital assets', 'Mobile'], points: ['Non-custodial mobile wallet for managing digital assets.', 'Announced by Valereum, with Antier as the developer.'], href: 'https://www.aquis.eu/stock-exchange/announcements/4711643', link: 'Read the announcement' },
+  { name: 'TOMI', art: 'chat', text: 'A cross-chain mobile wallet, now part of the TOMI Web3 SuperApp. People chat and send crypto in the same conversation.', tags: ['Cross-chain', 'Mobile wallet', 'Web3'], href: 'https://tomi.com/', link: 'Visit tomi.com' },
+  { name: 'Triskel Wallet', art: 'wallet', text: 'A self-custody wallet to store, buy, send and swap tokens. Users hold their own keys.', tags: ['Self-custody', 'Token swaps', 'iPhone'], href: 'https://apps.apple.com/app/id6449494626', link: 'View on the App Store' },
+  { name: 'Valereum V-Wallet', art: 'approve', text: 'A non-custodial mobile wallet for managing digital assets, announced by Valereum with Antier as the developer.', tags: ['Non-custodial', 'Digital assets', 'Mobile'], href: 'https://www.aquis.eu/stock-exchange/announcements/4711643', link: 'Read the announcement' },
 ];
 
 export const moreProjects = [
@@ -66,7 +66,7 @@ export const moreProjects = [
 ];
 
 export const education = [
-  { icon: 'graduation-cap', title: 'Master of Computer Applications (MCA)', place: 'Govt. PG College Dharamshala, Himachal Pradesh' },
-  { icon: 'graduation-cap', title: 'Bachelor of Computer Applications (BCA)', place: 'Pandit Sant Ram Degree College, Baijnath' },
-  { icon: 'award', title: 'Claude 101', place: 'Certification' },
+  { title: 'Master of Computer Applications (MCA)', place: 'Govt. PG College Dharamshala, Himachal Pradesh' },
+  { title: 'Bachelor of Computer Applications (BCA)', place: 'Pandit Sant Ram Degree College, Baijnath' },
+  { title: 'Claude 101', place: 'Certification' },
 ];

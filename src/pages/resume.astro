@@ -15,7 +15,7 @@ import { person, skills, jobs, projects, moreProjects, education } from '../data
     <h2>Experience</h2>
     {jobs.map((j) => <section><h3>{j.role}, {j.company} <span>{j.dates}</span></h3><p>{j.place}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></section>)}
     <h2>Projects</h2>
-    <ul>{projects.map((p) => <li><b>{p.name}:</b> {p.points[0]} <a href={p.href}>{p.link}</a></li>)}{moreProjects.map((p) => <li><b>{p.name}:</b> {p.text}</li>)}</ul>
+    <ul>{projects.map((p) => <li><b>{p.name}:</b> {p.text} <a href={p.href}>{p.link}</a></li>)}{moreProjects.map((p) => <li><b>{p.name}:</b> {p.text}</li>)}</ul>
     <h2>Education and certification</h2>
     <ul>{education.map((e) => <li><b>{e.title}</b>, {e.place}</li>)}</ul>
   </main>
