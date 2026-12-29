@@ -1,0 +1,88 @@
+---
+import { chains, services, run } from '../transfer';
+const spans = run('Ethereum', true);
+---
+<div class="window" id="console">
+  <aside aria-hidden="true">
+    <p class="mark"><img src="/favicon.svg" width="22" height="22" alt="" />transfers</p>
+    <p class="group">Services</p>
+    {services.map((s) => <p class="svc" data-svc={s} data-state={s === 'worker-1' ? 'fail' : 'ok'}><i></i>{s}</p>)}
+  </aside>
+  <div class="pane">
+    <form>
+      <p class="crumb"><span>Transfers</span> / <b>Live demo</b></p>
+      <label for="chain"><span class="sr">Destination chain</span><select id="chain">{chains.map((c) => <option>{c}</option>)}</select></label>
+      <label class="switch" for="crash"><input type="checkbox" id="crash" checked role="switch" /><i></i>Crash a worker</label>
+      <button class="btn small" type="submit">Send transfer</button>
+    </form>
+    <div class="trace">
+      {services.map((s) => {
+        const span = spans.find((x) => x.service === s)!;
+        return (
+          <div class="row" data-row={s}>
+            <span>{s}</span>
+            <div class="track"><b class={`span ${span.state} on`} style={`left:${span.at}%;width:${span.size}%`}></b><em style={span.at > 45 ? `right:${100 - span.at}%` : `left:${span.at + span.size}%`}>{span.label}</em></div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="log">
+      <ol id="log">{spans.map((s) => <li class={s.state}><b>{s.service}</b>{s.log}</li>)}</ol>
+      <p id="result" role="status"><i></i>Delivered. One crash, one transfer, nothing lost.</p>
+    </div>
+  </div>
+</div>
+<p class="note">A working simulation of a crash-safe transfer. Switch the crash off or change the chain, then send one.</p>
+
+<script>
+  import { run } from '../transfer';
+  const root = document.getElementById('console')!;
+  const form = root.querySelector('form')!;
+  const button = root.querySelector('button')!;
+  const log = root.querySelector('#log')!;
+  const result = root.querySelector<HTMLElement>('#result')!;
+  const crash = root.querySelector<HTMLInputElement>('#crash')!;
+  const chain = root.querySelector<HTMLSelectElement>('#chain')!;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const light = (service: string, state: string) => (root.querySelector<HTMLElement>(`[data-svc="${service}"]`)!.dataset.state = state);
+  const say = (text: string, state = '') => {
+    result.className = state;
+    result.replaceChildren(document.createElement('i'), text);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    const fails = crash.checked;
+    const target = chain.value;
+    log.replaceChildren();
+    root.querySelectorAll('.span').forEach((el) => (el.className = 'span'));
+    root.querySelectorAll('.track em').forEach((el) => (el.textContent = ''));
+    root.querySelectorAll<HTMLElement>('[data-svc]').forEach((el) => (el.dataset.state = ''));
+    say('Sending…', 'busy');
+    await wait(250);
+
+    for (const s of run(target, fails)) {
+      const row = root.querySelector(`[data-row="${s.service}"]`)!;
+      const bar = row.querySelector<HTMLElement>('.span')!;
+      const label = row.querySelector<HTMLElement>('em')!;
+      const time = s.size * 38;
+      light(s.service, 'busy');
+      bar.style.cssText = `left:${s.at}%;width:${s.size}%;transition-duration:${time}ms`;
+      bar.classList.add(s.state, 'on');
+      await wait(time);
+      label.style.cssText = s.at > 45 ? `right:${100 - s.at}%` : `left:${s.at + s.size}%`;
+      label.textContent = s.label;
+      light(s.service, s.state);
+      const line = document.createElement('li');
+      line.className = s.state;
+      const who = document.createElement('b');
+      who.textContent = s.service;
+      line.append(who, s.log);
+      log.append(line);
+    }
+    say(fails ? 'Delivered. One crash, one transfer, nothing lost.' : `Delivered to ${target} on the first try.`);
+    button.disabled = false;
+  });
+</script>

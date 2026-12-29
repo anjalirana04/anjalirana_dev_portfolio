@@ -7,16 +7,19 @@ import { Resvg } from '@resvg/resvg-js';
 const el = (style: object, children?: unknown) => ({ type: 'div', key: null, props: { style: { display: 'flex', ...style }, children } });
 
 export const GET: APIRoute = async () => {
-  const data = await readFile('node_modules/@fontsource/anek-latin/files/anek-latin-latin-700-normal.woff');
-  const dot = (background: string) => el({ width: 84, height: 84, borderRadius: 42, background });
-  const line = () => el({ width: 164, height: 14, background: '#ffd3e0' });
+  const data = await readFile('node_modules/@fontsource/geist/files/geist-latin-600-normal.woff');
+  const bar = (left: number, width: number, background: string) => el({ height: 16, marginLeft: left, width, borderRadius: 8, background });
   const svg = await satori(
-    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#1f3bff', color: '#fff', fontFamily: 'Anek' }, [
-      el({ fontSize: 40 }, 'Anjali Rana'),
-      el({ fontSize: 104, lineHeight: 1, maxWidth: 980 }, 'I build the backends that move money.'),
-      el({ alignItems: 'center' }, [dot('#fff'), line(), dot('#fff'), line(), dot('#ff4b2b'), line(), dot('#fff'), line(), dot('#0c1033')]),
+    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#08090a', color: '#f7f8f8', fontFamily: 'Geist' }, [
+      el({ fontSize: 36 }, 'Anjali Rana'),
+      el({ flexDirection: 'column', fontSize: 76, lineHeight: 1.08, letterSpacing: -3 }, [
+        el({}, 'Backends for products'),
+        el({}, 'that move money.'),
+        el({ color: '#8a8f98' }, 'Built faster with AI.'),
+      ]),
+      el({ flexDirection: 'column', gap: 12 }, [bar(0, 260, '#3a3f46'), bar(260, 220, '#f2685f'), bar(480, 576, '#4fd1b5')]),
     ]) as never,
-    { width: 1200, height: 630, fonts: [{ name: 'Anek', data, weight: 700 }] },
+    { width: 1200, height: 630, fonts: [{ name: 'Geist', data, weight: 600 }] },
   );
   return new Response(new Uint8Array(new Resvg(svg).render().asPng()), { headers: { 'Content-Type': 'image/png' } });
 };

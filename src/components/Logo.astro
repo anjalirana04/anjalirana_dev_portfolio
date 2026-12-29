@@ -1,0 +1,8 @@
+---
+// Brand icon from simple-icons (CC0), read at build time so only the used paths ship.
+import * as icons from 'simple-icons';
+const { name } = Astro.props;
+const title = name.replace(/^(React|Express)\.js$/, '$1').toLowerCase();
+const icon = Object.values(icons).find((i) => i.title.toLowerCase() === title);
+---
+{icon && <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>}

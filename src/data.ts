@@ -28,7 +28,7 @@ export const projects = [
   },
   {
     name: 'Valereum V-Wallet',
-    art: 'key',
+    art: 'approve',
     text: 'A non-custodial mobile wallet for managing digital assets, announced by Valereum with Antier in July 2024.',
     tags: ['Non-custodial', 'Digital assets', 'Mobile'],
     href: 'https://www.aquis.eu/stock-exchange/announcements/4711643',
@@ -43,9 +43,9 @@ export const moreProjects = [
 ];
 
 export const ai = [
-  { verb: 'Build', text: 'Front ends in React.js, HTML and CSS, built independently with AI tools on top of a backend career.' },
-  { verb: 'Debug', text: 'AI coding tools used on the job at Antier Solutions to speed up debugging of blockchain services.' },
-  { verb: 'Optimize', text: 'The same tools applied to performance work, backed by hands-on work tuning database queries and caches.' },
+  { verb: 'Build', text: 'Front ends in React.js, HTML and CSS, built independently with AI tools.', file: 'booking-form.tsx', code: ['  export function BookingForm({ car }) {', '+   const { dates, setDates } = useDates()', '+   return <Calendar value={dates}', '+     onChange={setDates} />', '  }'] },
+  { verb: 'Debug', text: 'AI coding tools used on the job at Antier Solutions to speed up debugging.', file: 'transfer.worker.ts', code: ['  async process(job) {', '-   await chain.send(job.data)', '+   if (await seen(job.id)) return', '+   await chain.send(job.data)', '  }'] },
+  { verb: 'Optimize', text: 'The same tools applied to performance work, backed by hands-on tuning of queries and caches.', file: 'add-index.sql', code: ['  -- transfers by wallet, newest first', '+ CREATE INDEX transfers_wallet_idx', '+   ON transfers (wallet_id,', '+     created_at DESC);', '  ANALYZE transfers;'] },
 ];
 export const aiTools = ['Claude', 'Cursor', 'OpenAI Codex', 'ChatGPT'];
 
@@ -58,13 +58,13 @@ export const needs = [
 
 // [technology, needs it serves]
 export const stack: { group: string; items: [string, string][] }[] = [
-  { group: 'Backend', items: [['Node.js', 'wallet pay scale admin'], ['TypeScript', 'wallet pay scale admin'], ['JavaScript', 'admin'], ['NestJS', 'wallet pay scale admin'], ['Express.js', 'admin'], ['RESTful APIs', 'wallet pay admin'], ['Microservices', 'wallet scale'], ['JWT authentication', 'wallet pay admin'], ['Socket.IO', 'wallet scale']] },
+  { group: 'Backend', items: [['Node.js', 'wallet pay scale admin'], ['TypeScript', 'wallet pay scale admin'], ['JavaScript', 'admin'], ['NestJS', 'wallet pay scale admin'], ['Express.js', 'admin'], ['REST APIs', 'wallet pay admin'], ['Microservices', 'wallet scale'], ['JWT authentication', 'wallet pay admin'], ['Socket.IO', 'wallet scale']] },
   { group: 'Data', items: [['PostgreSQL', 'pay admin'], ['MongoDB', 'wallet admin'], ['MySQL', 'admin'], ['Redis', 'scale wallet'], ['Sequelize', 'admin']] },
-  { group: 'Queues', items: [['Apache Kafka', 'scale wallet'], ['RabbitMQ', 'scale'], ['BullMQ', 'scale pay'], ['ZooKeeper', 'scale']] },
+  { group: 'Queues', items: [['Apache Kafka', 'scale wallet'], ['RabbitMQ', 'scale'], ['BullMQ', 'scale pay'], ['Apache ZooKeeper', 'scale']] },
   { group: 'Payments and messaging', items: [['Stripe', 'pay'], ['PayPal', 'pay'], ['Razorpay', 'pay'], ['Twilio', 'pay'], ['SendGrid', 'pay admin'], ['Two-factor authentication', 'pay wallet admin']] },
   { group: 'Blockchain', items: [['Fireblocks', 'wallet'], ['Bitcoin', 'wallet'], ['Ethereum', 'wallet'], ['Solana', 'wallet'], ['Polygon', 'wallet'], ['TRON', 'wallet'], ['BNB Chain', 'wallet'], ['Avalanche', 'wallet']] },
   { group: 'Cloud and testing', items: [['AWS', 'scale'], ['Docker', 'scale'], ['CI/CD', 'scale'], ['Unit testing', 'scale pay'], ['Firebase', 'wallet'], ['Git', ''], ['GitHub', ''], ['GitLab', '']] },
-  { group: 'Front end, working knowledge', items: [['React.js', 'admin'], ['Next.js', 'admin'], ['HTML', 'admin'], ['CSS', 'admin']] },
+  { group: 'Front end, working knowledge', items: [['React.js', 'admin'], ['Next.js', 'admin'], ['HTML5', 'admin'], ['CSS', 'admin']] },
 ];
 
 export const jobs = [
@@ -84,4 +84,4 @@ export const education = [
   ['Claude 101', 'Certification'],
 ];
 
-export const chains = ['Ethereum', 'Solana', 'Polygon', 'TRON', 'BNB Chain', 'Avalanche', 'Bitcoin'];
+export const strip = ['Node.js', 'NestJS', 'TypeScript', 'Apache Kafka', 'Redis', 'PostgreSQL', 'MongoDB', 'Docker', 'Stripe', 'Ethereum'];
