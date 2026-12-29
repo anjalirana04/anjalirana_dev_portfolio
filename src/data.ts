@@ -9,79 +9,64 @@ export const person = {
     'Anjali Rana is a backend-focused full stack developer in Mohali, India, with 5+ years building Node.js APIs, microservices, crypto wallets and payment flows, and using Claude, Cursor and Codex to ship faster.',
 };
 
-export const projects = [
-  {
-    name: 'TOMI',
-    art: 'chat',
-    text: 'A cross-chain mobile wallet that is now part of the TOMI Web3 SuperApp, where people chat and send crypto in the same conversation.',
-    tags: ['Cross-chain', 'Mobile wallet', 'Chat payments'],
-    href: 'https://tomi.com/',
-    link: 'Visit tomi.com',
-  },
-  {
-    name: 'Triskel Wallet',
-    art: 'swap',
-    text: 'A self-custody wallet to store, buy, send and swap tokens on multiple chains.',
-    tags: ['Self-custody', 'Token swaps', 'iOS'],
-    href: 'https://apps.apple.com/app/id6449494626',
-    link: 'View on the App Store',
-  },
-  {
-    name: 'Valereum V-Wallet',
-    art: 'approve',
-    text: 'A non-custodial mobile wallet for managing digital assets, announced by Valereum with Antier in July 2024.',
-    tags: ['Non-custodial', 'Digital assets', 'Mobile'],
-    href: 'https://www.aquis.eu/stock-exchange/announcements/4711643',
-    link: 'Read the announcement',
-  },
+export const builds = ['REST APIs', 'crypto wallets', 'payment flows', 'microservices', 'admin panels'];
+
+export const facts = [
+  ['5+', 'years as a Node.js developer'],
+  ['3', 'crypto wallet products'],
+  ['7', 'blockchains I work with'],
 ];
 
-export const moreProjects = [
-  { name: 'Alphax', text: 'Backend infrastructure for decentralized finance.', kind: 'DeFi' },
-  { name: 'Car Rental', text: 'Web application with booking and admin features.', kind: 'Web app' },
-  { name: 'Personal React projects', text: 'Front ends in React.js, HTML and CSS, built independently with AI tools.', kind: 'In progress' },
+export const services = [
+  { icon: 'wallet', title: 'Crypto wallet backends', text: 'Cross-chain transactions, dApp integrations and real-time notifications.', proof: 'Done at Antier Solutions for Android and iOS apps', tech: ['Ethereum', 'Solana', 'Bitcoin', 'Polygon'] },
+  { icon: 'credit-card', title: 'Payments and integrations', text: 'Payment gateways, email, SMS and two-factor login, connected to your product.', proof: 'Hands-on with three payment gateways', tech: ['Stripe', 'PayPal', 'Razorpay', 'Twilio'] },
+  { icon: 'boxes', title: 'Microservices that scale', text: 'Services, queues and caches built to handle a high volume of transactions.', proof: 'Done at Antier Solutions for blockchain traffic', tech: ['Node.js', 'Apache Kafka', 'RabbitMQ', 'Redis'] },
+  { icon: 'layout-dashboard', title: 'APIs and admin panels', text: 'Secure REST APIs for users, content and workflows, and the dashboards on top.', proof: 'Done at Tricky Websolutions for web apps', tech: ['NestJS', 'PostgreSQL', 'MongoDB', 'React.js'] },
 ];
 
-export const ai = [
-  { verb: 'Build', text: 'Front ends in React.js, HTML and CSS, built independently with AI tools.', file: 'booking-form.tsx', code: ['  export function BookingForm({ car }) {', '+   const { dates, setDates } = useDates()', '+   return <Calendar value={dates}', '+     onChange={setDates} />', '  }'] },
-  { verb: 'Debug', text: 'AI coding tools used on the job at Antier Solutions to speed up debugging.', file: 'transfer.worker.ts', code: ['  async process(job) {', '-   await chain.send(job.data)', '+   if (await seen(job.id)) return', '+   await chain.send(job.data)', '  }'] },
-  { verb: 'Optimize', text: 'The same tools applied to performance work, backed by hands-on tuning of queries and caches.', file: 'add-index.sql', code: ['  -- transfers by wallet, newest first', '+ CREATE INDEX transfers_wallet_idx', '+   ON transfers (wallet_id,', '+     created_at DESC);', '  ANALYZE transfers;'] },
-];
 export const aiTools = ['Claude', 'Cursor', 'OpenAI Codex', 'ChatGPT'];
-
-export const needs = [
-  { id: 'wallet', label: 'A crypto wallet', proof: 'At Antier Solutions, Anjali implemented cross-chain transactions and dApp integrations, and built JWT-secured backends for blockchain apps on Android and iOS.' },
-  { id: 'pay', label: 'Payments', proof: 'Works with Stripe, PayPal and Razorpay, plus SendGrid, Twilio and two-factor authentication.' },
-  { id: 'scale', label: 'High-volume services', proof: 'Designed and optimized Node.js microservices for high-volume blockchain transactions, on Kafka, ZooKeeper, Redis and RabbitMQ.' },
-  { id: 'admin', label: 'An API and admin panel', proof: 'At Tricky Websolutions, Anjali built REST APIs for user, content and workflow management, and the backends of admin dashboards.' },
+export const ai = [
+  { icon: 'hammer', title: 'Build', text: 'I use AI to get from an idea to working code sooner. My own React.js projects are built this way.' },
+  { icon: 'bug', title: 'Debug', text: 'I use AI coding tools to trace errors faster. I used them on the job at Antier Solutions.' },
+  { icon: 'gauge', title: 'Optimize', text: 'I pair AI with hands-on experience in query tuning and caching to make slow services faster.' },
 ];
 
-// [technology, needs it serves]
-export const stack: { group: string; items: [string, string][] }[] = [
-  { group: 'Backend', items: [['Node.js', 'wallet pay scale admin'], ['TypeScript', 'wallet pay scale admin'], ['JavaScript', 'admin'], ['NestJS', 'wallet pay scale admin'], ['Express.js', 'admin'], ['REST APIs', 'wallet pay admin'], ['Microservices', 'wallet scale'], ['JWT authentication', 'wallet pay admin'], ['Socket.IO', 'wallet scale']] },
-  { group: 'Data', items: [['PostgreSQL', 'pay admin'], ['MongoDB', 'wallet admin'], ['MySQL', 'admin'], ['Redis', 'scale wallet'], ['Sequelize', 'admin']] },
-  { group: 'Queues', items: [['Apache Kafka', 'scale wallet'], ['RabbitMQ', 'scale'], ['BullMQ', 'scale pay'], ['Apache ZooKeeper', 'scale']] },
-  { group: 'Payments and messaging', items: [['Stripe', 'pay'], ['PayPal', 'pay'], ['Razorpay', 'pay'], ['Twilio', 'pay'], ['SendGrid', 'pay admin'], ['Two-factor authentication', 'pay wallet admin']] },
-  { group: 'Blockchain', items: [['Fireblocks', 'wallet'], ['Bitcoin', 'wallet'], ['Ethereum', 'wallet'], ['Solana', 'wallet'], ['Polygon', 'wallet'], ['TRON', 'wallet'], ['BNB Chain', 'wallet'], ['Avalanche', 'wallet']] },
-  { group: 'Cloud and testing', items: [['AWS', 'scale'], ['Docker', 'scale'], ['CI/CD', 'scale'], ['Unit testing', 'scale pay'], ['Firebase', 'wallet'], ['Git', ''], ['GitHub', ''], ['GitLab', '']] },
-  { group: 'Front end, working knowledge', items: [['React.js', 'admin'], ['Next.js', 'admin'], ['HTML5', 'admin'], ['CSS', 'admin']] },
+export const skills = [
+  { group: 'Back end', items: ['Node.js', 'NestJS', 'Express.js', 'TypeScript', 'JavaScript', 'REST APIs', 'Microservices', 'JWT', 'Socket.IO'] },
+  { group: 'AI tools', items: aiTools },
+  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Sequelize'] },
+  { group: 'Messaging and queues', items: ['Apache Kafka', 'RabbitMQ', 'BullMQ', 'Apache ZooKeeper'] },
+  { group: 'Payments and integrations', items: ['Stripe', 'PayPal', 'Razorpay', 'Twilio', 'SendGrid', 'Two-factor login'] },
+  { group: 'Blockchain', items: ['Bitcoin', 'Ethereum', 'Solana', 'Polygon', 'TRON', 'BNB Chain', 'Avalanche', 'Fireblocks'] },
+  { group: 'Cloud, DevOps and testing', items: ['AWS', 'Docker', 'Firebase', 'CI/CD', 'Unit testing', 'Git', 'GitHub', 'GitLab'] },
+  { group: 'Front end', note: 'Working knowledge', items: ['React.js', 'Next.js', 'HTML5', 'CSS3'] },
 ];
 
 export const jobs = [
   {
-    company: 'Antier Solutions', dates: 'May 2023 – Nov 2026', role: 'Node.js Developer, Mohali',
-    points: ['Designed and optimized microservices for high-volume blockchain transactions.', 'Implemented cross-chain transactions, real-time notifications and dApp integrations.', 'Built JWT-secured backends for blockchain apps on Android and iOS.', 'Worked on distributed systems with Kafka, ZooKeeper, Redis and RabbitMQ.', 'Worked with QA and DevOps on CI/CD pipelines and test automation.'],
+    company: 'Antier Solutions', dates: 'May 2023 – Nov 2026', role: 'Node.js Developer', place: 'Mohali, India',
+    points: ['Designed and optimized Node.js microservices for high-volume blockchain transactions.', 'Implemented cross-chain transactions, real-time notifications and dApp integrations.', 'Built backend services with JWT authentication for blockchain apps on Android and iOS.', 'Worked on distributed systems with Kafka, ZooKeeper, Redis and RabbitMQ.', 'Used AI coding tools to speed up debugging and performance work.', 'Worked with QA and DevOps teams on CI/CD pipelines and test automation.'],
   },
   {
-    company: 'Tricky Websolutions', dates: 'Apr 2021 – Apr 2023', role: 'Node.js Developer, Mohali (company is now Elyria Software)',
-    points: ['Built and maintained REST APIs for user, content and workflow management.', 'Made APIs faster by optimizing database queries and caching.', 'Built backend services for web applications and admin dashboards.', 'Integrated third-party APIs to extend application features.'],
+    company: 'Tricky Websolutions', dates: 'Apr 2021 – Apr 2023', role: 'Node.js Developer', place: 'Mohali, India. The company is now Elyria Software.',
+    points: ['Built and maintained REST APIs with JWT authentication for user, content and workflow management.', 'Improved API performance by optimizing database queries and caching.', 'Built backend services for web applications and admin dashboards.', 'Integrated third-party APIs to extend application features.'],
   },
+];
+
+export const projects = [
+  { name: 'TOMI', art: 'chat', tags: ['Cross-chain', 'Mobile wallet', 'Web3'], points: ['Cross-chain mobile wallet, now part of the TOMI Web3 SuperApp.', 'People chat and send crypto in the same conversation.'], href: 'https://tomi.com/', link: 'Visit tomi.com' },
+  { name: 'Triskel Wallet', art: 'swap', tags: ['Self-custody', 'Token swaps', 'iPhone'], points: ['Self-custody wallet, where users hold their own keys.', 'Store, buy, send and swap tokens in one app.'], href: 'https://apps.apple.com/app/id6449494626', link: 'View on the App Store' },
+  { name: 'Valereum V-Wallet', art: 'approve', tags: ['Non-custodial', 'Digital assets', 'Mobile'], points: ['Non-custodial mobile wallet for managing digital assets.', 'Announced by Valereum, with Antier as the developer.'], href: 'https://www.aquis.eu/stock-exchange/announcements/4711643', link: 'Read the announcement' },
+];
+
+export const moreProjects = [
+  { name: 'Alphax', text: 'Backend infrastructure for decentralized finance (DeFi).' },
+  { name: 'Car Rental', text: 'Web application with booking and admin features.' },
+  { name: 'Personal React.js projects', text: 'Front ends built independently with AI tools. In progress.' },
 ];
 
 export const education = [
-  ['Master of Computer Applications', 'Govt. PG College Dharamshala, Himachal Pradesh'],
-  ['Bachelor of Computer Applications', 'Pandit Sant Ram Degree College, Baijnath'],
-  ['Claude 101', 'Certification'],
+  { icon: 'graduation-cap', title: 'Master of Computer Applications (MCA)', place: 'Govt. PG College Dharamshala, Himachal Pradesh' },
+  { icon: 'graduation-cap', title: 'Bachelor of Computer Applications (BCA)', place: 'Pandit Sant Ram Degree College, Baijnath' },
+  { icon: 'award', title: 'Claude 101', place: 'Certification' },
 ];
-
-export const strip = ['Node.js', 'NestJS', 'TypeScript', 'Apache Kafka', 'Redis', 'PostgreSQL', 'MongoDB', 'Docker', 'Stripe', 'Ethereum'];

@@ -1,131 +1,149 @@
 ---
 import Base from '../layouts/Base.astro';
-import Console from '../components/Console.astro';
-import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Tech from '../components/Tech.astro';
 import Shot from '../components/Shot.astro';
-import { person, projects, moreProjects, ai, aiTools, needs, stack, jobs, education, strip } from '../data';
-const mail = `mailto:${person.email}`;
-const intro = 'Everything I work with. Strongest in Node.js, TypeScript and NestJS.';
+import { person, builds, facts, services, ai, aiTools, skills, jobs, projects, moreProjects, education } from '../data';
+const mail = `mailto:${person.email}?subject=${encodeURIComponent('Project for Anjali')}`;
+const resume = '/Anjali-Rana-Resume.pdf';
+const nav = [['Services', 'services'], ['AI', 'ai'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects']];
+const layers = [
+  { name: 'Your app', items: ['React.js', 'Next.js'] },
+  { name: 'The backend I build', items: ['Node.js', 'NestJS', 'TypeScript'], main: true },
+  { name: 'Data and queues', items: ['PostgreSQL', 'Redis', 'Apache Kafka'] },
+  { name: 'Money and chains', items: ['Stripe', 'Ethereum', 'Solana'] },
+];
 ---
-<Base title="Anjali Rana | Node.js backend and full stack developer">
+<Base title="Anjali Rana | Node.js backend developer who ships faster with AI">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="/"><img src="/favicon.svg" width="26" height="26" alt="" />Anjali Rana</a>
-      <div class="links"><a href="#work">Work</a><a href="#ai">AI</a><a href="#stack">Stack</a><a href="#experience">Experience</a></div>
-      <a class="btn small" href="#contact">Get in touch</a>
-    </nav>
-  </header>
+  <div class="top"><div class="wrap">
+    <a href={mail}><Icon name="mail" />{person.email}</a>
+    <span class="place"><Icon name="map-pin" />{person.place}</span>
+    <a class="round" href={person.linkedin} aria-label="Anjali on LinkedIn"><Icon name="linkedin" /></a>
+    <button class="round" id="theme" type="button" aria-label="Switch between light and dark"><Icon name="moon" /><Icon name="sun" /></button>
+  </div></div>
+  <header class="wrap"><nav aria-label="Main">
+    <a class="brand" href="#home">Anjali Rana</a>
+    <ul>{nav.map(([t, id]) => <li><a href={`#${id}`}>{t}</a></li>)}</ul>
+    <a class="btn" href="#contact">Hire me</a>
+  </nav></header>
 
   <main id="main">
-    <section class="hero wrap">
-      <h1>Backends for products that move money. <span>Built faster with AI.</span></h1>
-      <p class="lead">I'm Anjali, a backend-focused full stack developer with 5+ years in Node.js. I build wallets, payment flows and high-volume APIs, using Claude, Cursor and Codex to build, debug and optimize.</p>
-      <p class="actions"><a class="btn" href={mail}>Email me</a><a class="btn ghost" href="#work">View my work</a></p>
-      <Console />
-      <ul class="strip" aria-label="Main technologies">{strip.map((s) => <li><Logo name={s} />{s.replace('Apache ', '')}</li>)}</ul>
-    </section>
-
-    <section class="wrap" id="work">
-      <h2>Selected work. <span>Wallets, DeFi and the systems behind them.</span></h2>
-      <div class="projects">
-        {projects.map((p) => (
-          <a class="card project" href={p.href} target="_blank" rel="noopener">
-            <Shot art={p.art} />
-            <div class="body">
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-              <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-              <p class="go">{p.link}<i>↗</i></p>
-            </div>
-          </a>
-        ))}
+    <section id="home" class="wrap hero">
+      <div>
+        <h1><span>Hey, I am</span> <b>Anjali Rana</b></h1>
+        <p class="role">I build <em id="typed">{builds[0]}</em><span class="sr">, {builds.slice(1).join(', ')}</span></p>
+        <p class="lead">I am a backend-focused full stack developer. I turn product ideas into fast, secure Node.js services, and I use Claude, Cursor and Codex to build, debug and optimize them faster.</p>
+        <p class="cta"><a class="btn" href={mail}><Icon name="send" />Email me your project</a><a class="btn ghost" href={resume} download><Icon name="download" />Download resume</a></p>
+        <dl class="facts">{facts.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
       </div>
-      <ul class="more">{moreProjects.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p><span>{p.kind}</span></li>)}</ul>
-      <p class="note left">Card visuals are illustrations, not product screenshots.</p>
+      <figure class="map">
+        <figcaption>Where I fit in your product</figcaption>
+        {layers.map((l) => <div class:list={['layer', { main: l.main }]}><p>{l.name}</p><ul>{l.items.map((i) => <li title={i}><Tech name={i} size={30} lazy={false} /><span class="sr">{i}</span></li>)}</ul></div>)}
+        <p class="with"><Tech name="Claude" size={20} lazy={false} /><Tech name="Cursor" size={20} lazy={false} />Built and debugged with AI</p>
+      </figure>
     </section>
 
-    <section class="wrap" id="ai">
-      <h2>AI in the workflow. <span>Five years of backend judgment on top.</span></h2>
-      <ul class="tools">{aiTools.map((t) => <li><Logo name={t} />{t}</li>)}</ul>
-      <div class="three">
-        {ai.map((a) => (
-          <article class="card">
-            <div class="code" aria-hidden="true"><p>{a.file}</p><pre>{a.code.map((l) => <code class={l[0] === '+' ? 'add' : l[0] === '-' ? 'del' : ''}>{l}</code>)}</pre></div>
-            <div class="body"><h3>{a.verb}</h3><p>{a.text}</p></div>
-          </article>
-        ))}
+    <section id="services"><div class="wrap">
+      <header class="head"><h2>What I can build for you</h2><p>Four kinds of work I have already done for real products.</p></header>
+      <ul class="services">{services.map((s) => <li class="card">
+        <Icon name={s.icon} />
+        <h3>{s.title}</h3><p>{s.text}</p>
+        <ul class="mini">{s.tech.map((t) => <li><Tech name={t} size={22} />{t}</li>)}</ul>
+        <p class="proof"><Icon name="check" />{s.proof}</p>
+      </li>)}</ul>
+    </div></section>
+
+    <section id="ai" class="tint"><div class="wrap">
+      <header class="head"><h2>How AI makes me faster</h2><p>The tools save time. Five years of backend work tells me what to keep, fix or throw away.</p></header>
+      <ul class="aitools">{aiTools.map((t) => <li><Tech name={t} size={28} />{t}</li>)}</ul>
+      <ul class="three">{ai.map((a) => <li class="card"><Icon name={a.icon} /><h3>{a.title}</h3><p>{a.text}</p></li>)}</ul>
+    </div></section>
+
+    <section id="skills"><div class="wrap narrow">
+      <header class="head"><h2>Skills</h2><p>Everything I work with, grouped by where it fits.</p></header>
+      {skills.map((g) => <div class="group"><h3>{g.group}{g.note && <small>{g.note}</small>}</h3><ul class="tiles">{g.items.map((i) => <li class="card"><Tech name={i} size={40} />{i}</li>)}</ul></div>)}
+    </div></section>
+
+    <section id="experience" class="tint"><div class="wrap narrow">
+      <header class="head"><h2>Work experience</h2><p>Five years of Node.js, from admin panels to blockchain.</p></header>
+      <ol class="time">{jobs.map((j) => <li><article class="card">
+        <p class="dates">{j.dates}</p><h3>{j.role} <span>| {j.company}</span></h3><p class="where">{j.place}</p>
+        <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+      </article></li>)}</ol>
+    </div></section>
+
+    <section id="projects"><div class="wrap">
+      <header class="head"><h2>Projects</h2><p>Products I have worked on. The first three have public pages you can open.</p></header>
+      <ul class="three">{projects.map((p) => <li class="card project">
+        <Shot art={p.art} />
+        <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+        <h3>{p.name}</h3><ul class="dots">{p.points.map((t) => <li>{t}</li>)}</ul>
+        <a class="more" href={p.href} target="_blank" rel="noopener">{p.link}<Icon name="arrow-up-right" /></a>
+      </li>)}</ul>
+      <ul class="three small">{moreProjects.map((p) => <li class="card"><h3>{p.name}</h3><p>{p.text}</p></li>)}</ul>
+    </div></section>
+
+    <section id="education" class="tint"><div class="wrap">
+      <header class="head"><h2>Education and certification</h2></header>
+      <ul class="three">{education.map((e) => <li class="card"><Icon name={e.icon} /><h3>{e.title}</h3><p>{e.place}</p></li>)}</ul>
+    </div></section>
+
+    <section id="contact"><div class="wrap">
+      <div class="hire">
+        <div><h2>Have a backend to build or fix?</h2><p>Tell me what you are building and where you are stuck. A few lines are enough to start.</p></div>
+        <div class="acts">
+          <a class="btn light" href={mail}><Icon name="send" />Email me your project</a>
+          <p><button type="button" id="copy" data-email={person.email}><Icon name="copy" /><span aria-live="polite">Copy email address</span></button><a href={person.linkedin}><Icon name="linkedin" />LinkedIn</a><a href={resume} download><Icon name="download" />Resume</a></p>
+        </div>
       </div>
-    </section>
-
-    <section class="wrap" id="stack">
-      <h2>What are you building? <span>See the tools and experience that fit.</span></h2>
-      <fieldset class="tabs">
-        <legend class="sr">What are you building?</legend>
-        {[{ id: '', label: 'Everything' }, ...needs].map((n) => <label for={`n-${n.id || 'all'}`}><input type="radio" name="need" id={`n-${n.id || 'all'}`} value={n.id} checked={!n.id} /><span>{n.label}</span></label>)}
-      </fieldset>
-      <p class="proof" id="proof" role="status" data-default={intro}>{intro}</p>
-      <div class="stack card">
-        {stack.map((g) => <div><h3>{g.group}</h3><ul>{g.items.map(([name, fit]) => <li data-fit={fit}><Logo name={name} />{name.replace('HTML5', 'HTML')}</li>)}</ul></div>)}
-      </div>
-    </section>
-
-    <section class="wrap" id="experience">
-      <h2>Experience. <span>Two teams, one specialty.</span></h2>
-      {jobs.map((j) => (
-        <article class="job">
-          <p class="dates">{j.dates}</p>
-          <div><h3>{j.company}</h3><p>{j.role}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></div>
-        </article>
-      ))}
-      <article class="job">
-        <p class="dates">Education</p>
-        <dl>{education.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      </article>
-    </section>
-
-    <section class="wrap" id="contact">
-      <div class="cta card">
-        <h2>Have a backend that needs building?</h2>
-        <p>Tell me what it has to do and what worries you about it.</p>
-        <p class="actions">
-          <a class="btn" href={mail}>{person.email}</a>
-          <button class="btn ghost" type="button" id="copy" data-email={person.email}>Copy email</button>
-          <a class="btn ghost" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        </p>
-      </div>
-    </section>
+    </div></section>
   </main>
-  <footer class="wrap"><span>{person.name}</span><span>{person.place}</span></footer>
+
+  <footer class="wrap"><p>{person.name}, {person.role.toLowerCase()} in {person.place}</p><p>Site built with Astro and AI</p></footer>
+  <div class="bar" inert><a class="btn" href={mail}><Icon name="send" />Email me</a><a class="btn ghost" href={resume} download><Icon name="download" />Resume</a></div>
 </Base>
 
 <script>
-  import { needs } from '../data';
-  const proof = document.getElementById('proof')!;
-  const items = document.querySelectorAll<HTMLElement>('[data-fit]');
-  document.querySelector('.tabs')!.addEventListener('change', (e) => {
-    const id = (e.target as HTMLInputElement).value;
-    proof.textContent = needs.find((n) => n.id === id)?.proof ?? proof.dataset.default!;
-    items.forEach((el) => el.classList.toggle('dim', !!id && !el.dataset.fit!.split(' ').includes(id)));
+  import { builds } from '../data';
+  document.querySelector('#theme')!.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
   });
 
-  const copy = document.getElementById('copy') as HTMLButtonElement;
+  const copy = document.querySelector<HTMLButtonElement>('#copy')!;
   copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.email!);
-      copy.textContent = 'Copied';
-    } catch {
-      copy.textContent = 'Copy failed';
-    }
-    setTimeout(() => (copy.textContent = 'Copy email'), 2000);
+    const label = copy.querySelector('span[aria-live]')!;
+    try { await navigator.clipboard.writeText(copy.dataset.email!); label.textContent = 'Copied'; }
+    catch { label.textContent = copy.dataset.email!; }
   });
 
-  // A soft light that follows the pointer across cards.
-  document.querySelectorAll<HTMLElement>('.card').forEach((card) =>
-    card.addEventListener('pointermove', (e) => {
-      const box = card.getBoundingClientRect();
-      card.style.setProperty('--x', `${e.clientX - box.left}px`);
-      card.style.setProperty('--y', `${e.clientY - box.top}px`);
-    }),
-  );
+  // The mobile action bar appears once the hero buttons are out of view, and leaves at the contact section.
+  const bar = document.querySelector('.bar')!, near = new Set<Element>();
+  const cta = new IntersectionObserver((entries) => {
+    entries.forEach((e) => near[e.isIntersecting ? 'add' : 'delete'](e.target));
+    bar.toggleAttribute('inert', near.size > 0);
+  });
+  document.querySelectorAll('.cta, .hire').forEach((e) => cta.observe(e));
+
+  const typed = document.querySelector('#typed')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let word = 0, at = builds[0].length, step = -1;
+    const tick = () => {
+      at += step;
+      if (at === 0) { word = (word + 1) % builds.length; step = 1; }
+      typed.textContent = builds[word].slice(0, at) || '\u200b';
+      const full = step === 1 && at === builds[word].length;
+      if (full) step = -1;
+      setTimeout(tick, full ? 2200 : step === 1 ? 70 : 35);
+    };
+    setTimeout(tick, 2500);
+  }
+
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav ul a')];
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('data-on', a.hash === `#${e.target.id}`));
+  }), { rootMargin: '-45% 0px -50%' });
+  document.querySelectorAll('main > section').forEach((s) => seen.observe(s));
 </script>

@@ -1,0 +1,10 @@
+---
+// A technology logo, looked up by name in src/icons/tech.
+const files = import.meta.glob<string>('../icons/tech/*.svg', { eager: true, query: '?url&no-inline', import: 'default' });
+const { name, size = 36, lazy = true } = Astro.props;
+const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const src = files[`../icons/tech/${slug}.svg`];
+if (!src) throw new Error(`No icon for ${name}`);
+const dark = ['next-js', 'github', 'express-js', 'cursor', 'socket-io', 'aws', 'apache-kafka', 'mysql'].includes(slug);
+---
+<img class:list={['tech', { dark }]} src={src} width={size} height={size} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />

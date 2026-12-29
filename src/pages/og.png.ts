@@ -8,16 +8,16 @@ const el = (style: object, children?: unknown) => ({ type: 'div', key: null, pro
 
 export const GET: APIRoute = async () => {
   const data = await readFile('node_modules/@fontsource/geist/files/geist-latin-600-normal.woff');
-  const bar = (left: number, width: number, background: string) => el({ height: 16, marginLeft: left, width, borderRadius: 8, background });
   const svg = await satori(
-    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#08090a', color: '#f7f8f8', fontFamily: 'Geist' }, [
-      el({ fontSize: 36 }, 'Anjali Rana'),
-      el({ flexDirection: 'column', fontSize: 76, lineHeight: 1.08, letterSpacing: -3 }, [
-        el({}, 'Backends for products'),
-        el({}, 'that move money.'),
-        el({ color: '#8a8f98' }, 'Built faster with AI.'),
+    el({ width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#f3f6fb', color: '#131b2e', fontFamily: 'Geist', borderBottom: '20px solid #1f55d0' }, [
+      el({ flexDirection: 'column' }, [
+        el({ fontSize: 40 }, 'Hey, I am'),
+        el({ fontSize: 124, letterSpacing: -5, lineHeight: 1.1, color: '#1f55d0' }, 'Anjali Rana'),
       ]),
-      el({ flexDirection: 'column', gap: 12 }, [bar(0, 260, '#3a3f46'), bar(260, 220, '#f2685f'), bar(480, 576, '#4fd1b5')]),
+      el({ flexDirection: 'column', fontSize: 50, lineHeight: 1.25, letterSpacing: -1 }, [
+        el({}, 'I build Node.js backends and wallets,'),
+        el({ color: '#0b7d84' }, 'and I ship them faster with AI.'),
+      ]),
     ]) as never,
     { width: 1200, height: 630, fonts: [{ name: 'Geist', data, weight: 600 }] },
   );
